@@ -1,0 +1,33 @@
+@page "/dbsetup"
+@rendermode InteractiveServer
+@inject CheckApp.Services.DatabaseService DatabaseService
+
+<h3>Database Setup</h3>
+
+<button @onclick="CreateTable">Create Users Table</button>
+<p>@message</p>
+
+@code {
+    private string message = "xyz";
+
+    private async Task CreateTable()
+    {
+        message="Setting up database...";
+        StateHasChanged();
+        try
+        {
+            Console.WriteLine("Trying to create Users table...");
+            StateHasChanged();
+            await DatabaseService.CreateUsersTableIfNotExistsAsync();
+            message = "✅ Users table created (or already exists).";
+            StateHasChanged();
+            Console.WriteLine("Table creation command executed.");
+        StateHasChanged();
+        }
+        catch (Exception ex)
+        {
+            message = $"❌ Error: {ex.Message}";
+            Console.WriteLine($"Error: {ex.Message}");
+        }
+    }
+}

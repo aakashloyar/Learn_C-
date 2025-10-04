@@ -1,0 +1,9 @@
+@page "/form"
+@rendermode InteractiveServer
+
+<input @bind="name" />
+<p>Hello, @name</p>
+
+@code {
+    private string name = "aakash";
+}

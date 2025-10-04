@@ -1,0 +1,20 @@
+@page "/checkout"
+
+@rendermode InteractiveServer
+@* @using CheckApp.Components.Pages *@
+<h3>Parent Count: @count</h3>
+<Button func="IncrementCount" />
+
+@* <Messagecomp Message="Hi there"/> *@
+<Messagecomp Message=@($"I am at the count of {count}") />
+
+
+
+@code {
+    private int count = 0; // parent state
+
+    private void IncrementCount()
+    {
+        count++;
+    }
+}

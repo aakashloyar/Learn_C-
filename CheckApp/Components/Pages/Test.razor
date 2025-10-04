@@ -1,0 +1,19 @@
+@page "/test"
+@rendermode InteractiveServer
+<h3>Test Page</h3>
+
+<p>This is a test page.</p>
+<p>Use this page to run tests and debug information.</p>
+<button @onclick="RunTest">Run Test</button>
+<p>@testMessage</p>
+@code {
+    private string testMessage = "Test not run yet.";
+
+    private void RunTest()
+    {
+        testMessage = "Test executed at " + DateTime.Now.ToString("T");
+        Console.WriteLine("Test button clicked. Test executed.");
+        @* StateHasChanged(); *@
+    }
+}
+

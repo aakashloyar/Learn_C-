@@ -1,0 +1,39 @@
+@page "/users"
+@rendermode InteractiveServer
+@inject CheckApp.Services.DatabaseService DatabaseService
+@using CheckApp.Model
+<h3>Users</h3>
+<p>@message</p>
+<ul>
+@foreach (var user in users)
+{
+    <li>@user.Name (@user.Email)</li>
+}
+</ul>
+
+<button class="btn btn-primary" @onclick="AddUser">Add Random User</button>
+
+@code {
+    private string message = "xyz";
+    private List<User> users = new();
+
+    protected override async Task OnInitializedAsync()
+    {
+        users = (await DatabaseService.GetUsersAsync()).ToList();
+    }
+
+    private async Task AddUser()
+    {
+        var newUser = new User()
+        {
+            Name = $"User_{DateTime.Now.Ticks}",
+            Email = "test@example.com"
+        };
+        await DatabaseService.AddUserAsync(newUser);
+        users = (await DatabaseService.GetUsersAsync()).ToList();
+        message="User added at " + DateTime.Now.ToString("T");
+        message=users
+            .Select(u => u.Name)
+            .Aggregate((a, b) => a + ", " + b);
+    }
+}

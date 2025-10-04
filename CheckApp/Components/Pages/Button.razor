@@ -1,0 +1,15 @@
+@* @page "/button" *@
+@* @rendermode InteractiveServer *@
+<p>This is your button</p>
+<p>@count</p>
+<button @onclick="OnClick">Click Me</button>
+
+@code {
+    private int count = 0;
+    [Parameter]
+    public EventCallback func {get;set;}
+    private void OnClick() {
+        func.InvokeAsync(null);
+        count++;
+    }
+}
